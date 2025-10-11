@@ -1,0 +1,76 @@
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: black;
+    overflow: hidden;
+}
+
+
+.flash-grid {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: black;
+}
+
+
+.pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(252, 2, 2, 0.8) 0%, rgba(255, 255, 255, 0) 100%);
+    transform: translate(-50%, -50%) translate(var(--dx, 0), var(--dy, 0));
+    filter: blur(60px);
+    z-index: 1;
+}
+
+.animate-pulse {
+    animation: flash-move 1s forwards;
+    animation-delay: var(--delay, 0s);
+    animation-iteration-count: 2;
+}
+
+
+@keyframes flash-move {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+
+    10% {
+        width: 200vw;
+        height: 200vh;
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 0.3;
+    }
+
+    100% {
+        width: 200vw;
+        height: 200vh;
+        opacity: 0;
+    }
+}
+
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('/images/blackbraid-3.png') center/cover no-repeat;
+    pointer-events: none;
+    z-index: 2;
+}
+

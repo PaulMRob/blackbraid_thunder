@@ -1,0 +1,24 @@
+﻿@page "/"
+
+
+<div class="flash-grid" @onclick="StartLightning">
+    <div class="pulse"></div>
+    <div class="pulse"></div>
+    <div class="pulse"></div>
+    <div class="pulse"></div>
+    <div class="pulse"></div>
+    <div class="pulse"></div>
+    <div class="pulse"></div>
+    <div class="pulse"></div>
+    <div class="overlay"></div>
+</div>
+
+@* Blazor component that calls the JavaScript function to start the lightning effect when clicked. *@
+@code {
+    [Inject] private IJSRuntime JS { get; set; } = default!; //gives component access to JS interop
+
+    private async Task StartLightning() //method to call JS function to start lightning effect
+    {
+        await JS.InvokeVoidAsync("initializeLightning"); //calls JS function
+    }
+}
